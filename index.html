@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAL A2 Economics | Chapter 2 — Revenue, Costs & Profits</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --accent: #e8b86d;
+    --accent2: #6db8e8;
+    --accent3: #b86de8;
+    --green: #6de8a0;
+    --red: #e86d6d;
+    --text: #e8e8f0;
+    --muted: #7878a0;
+    --border: #2a2a3a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; line-height: 1.7; }
+
+  /* ---- PASSWORD GATE ---- */
+  #gate {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem;
+  }
+  .gate-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .gate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900; text-align: center;
+  }
+  .gate-title span { color: var(--accent); }
+  .gate-sub { color: var(--muted); font-size: 0.9rem; text-align: center; }
+  .gate-input-wrap {
+    display: flex; gap: 0.75rem; align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+    width: 320px;
+  }
+  .gate-input-wrap:focus-within { border-color: var(--accent); }
+  #pwInput {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: 'IBM Plex Mono', monospace;
+    font-size: 1rem; flex: 1; letter-spacing: 0.15em;
+  }
+  #pwInput::placeholder { color: var(--muted); letter-spacing: 0.05em; font-size: 0.85rem; }
+  #pwBtn {
+    background: var(--accent); color: var(--bg);
+    border: none; cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.4rem 0.9rem; border-radius: 2px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  #pwBtn:hover { opacity: 0.85; }
+  #pwError {
+    color: var(--red); font-size: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.05em; display: none;
+  }
+  .gate-lock { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  /* ---- MAIN CONTENT (hidden until unlocked) ---- */
+  #content { display: none; }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 1.5rem; height: 56px;
+    overflow-x: auto;
+  }
+  nav .logo { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; white-space: nowrap; }
+  nav a { font-size: 0.72rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; white-space: nowrap; }
+  nav a:hover { color: var(--accent); }
+
+  /* ---- HERO ---- */
+  .hero { padding: 5rem 2rem 4rem; max-width: 900px; margin: 0 auto; }
+  .hero-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-tag::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 900; line-height: 1.05; margin-bottom: 1.5rem; }
+  h1 span { color: var(--accent); }
+  .hero-sub { color: var(--muted); font-size: 1rem; max-width: 520px; }
+
+  /* ---- MAIN ---- */
+  main { max-width: 900px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+  .section-block { margin-bottom: 4rem; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+  .section-header { background: var(--surface); padding: 1.25rem 2rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+  .section-header:hover { background: var(--surface2); }
+  .section-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--accent); background: rgba(232,184,109,0.1); padding: 0.25rem 0.6rem; border-radius: 2px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; flex: 1; }
+  .toggle-icon { font-size: 1.2rem; color: var(--muted); transition: transform 0.3s; }
+  .section-body { padding: 2rem; }
+
+  h2 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--accent2); margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
+  h2:first-child { margin-top: 0; }
+  h2::before { content: ''; display: block; width: 3px; height: 1rem; background: var(--accent2); flex-shrink: 0; }
+  h3 { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin: 1.25rem 0 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  p { color: #c8c8d8; font-size: 0.92rem; margin-bottom: 0.75rem; }
+
+  .def-box { background: rgba(109,184,232,0.06); border-left: 3px solid var(--accent2); padding: 0.875rem 1.25rem; margin: 0.75rem 0; border-radius: 0 2px 2px 0; font-size: 0.88rem; }
+  .def-box strong { color: var(--accent2); }
+
+  .exam-tip { background: rgba(232,184,109,0.06); border-left: 3px solid var(--accent); padding: 0.875rem 1.25rem; margin: 0.75rem 0; border-radius: 0 2px 2px 0; font-size: 0.88rem; }
+  .exam-tip::before { content: '★ EXAM TIP — '; font-weight: 700; color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; }
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th { background: var(--surface); color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.75rem 1rem; text-align: left; border-bottom: 2px solid var(--border); }
+  td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: #c8c8d8; vertical-align: top; }
+  tr:hover td { background: var(--surface2); }
+  td:first-child { color: var(--text); font-weight: 500; }
+
+  .formula { font-family: 'IBM Plex Mono', monospace; background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.5rem; margin: 0.75rem 0; font-size: 0.9rem; border-radius: 2px; color: var(--accent3); }
+  .formula span { color: var(--muted); font-size: 0.75rem; }
+
+  .pro-con { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .pro { background: rgba(109,232,160,0.06); border: 1px solid rgba(109,232,160,0.2); padding: 1rem; border-radius: 2px; font-size: 0.85rem; }
+  .pro strong { color: var(--green); display: block; margin-bottom: 0.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; }
+  .con { background: rgba(232,109,109,0.06); border: 1px solid rgba(232,109,109,0.2); padding: 1rem; border-radius: 2px; font-size: 0.85rem; }
+  .con strong { color: var(--red); display: block; margin-bottom: 0.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; }
+  .pro li, .con li { margin-left: 1.2rem; margin-bottom: 0.35rem; color: #c8c8d8; }
+
+  .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden; }
+  .q-header { padding: 1rem 1.5rem; background: var(--surface2); display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); cursor: pointer; flex-wrap: wrap; }
+  .q-header:hover { background: rgba(232,184,109,0.05); }
+  .q-marks { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; background: rgba(232,184,109,0.15); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 2px; white-space: nowrap; }
+  .q-text { font-size: 0.9rem; color: var(--text); flex: 1; font-weight: 500; }
+  .q-body { padding: 1.5rem; display: none; border-top: 1px solid var(--border); }
+  .q-body.open { display: block; }
+  .answer-section h4 { font-size: 0.75rem; color: var(--accent3); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .mark-scheme { background: rgba(184,109,232,0.06); border-left: 3px solid var(--accent3); padding: 0.875rem 1.25rem; margin-top: 1rem; border-radius: 0 2px 2px 0; font-size: 0.85rem; }
+  .mark-scheme strong { color: var(--accent3); font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; }
+
+  .tag { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 2px; margin-right: 0.4rem; letter-spacing: 0.05em; }
+  .tag-yr { background: rgba(109,232,160,0.15); color: var(--green); }
+
+  .div { height: 1px; background: var(--border); margin: 2rem 0; }
+
+  .obj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .obj-card { background: var(--surface); border: 1px solid var(--border); padding: 1.25rem; border-radius: 2px; }
+  .obj-card h4 { font-size: 0.8rem; color: var(--accent); font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .obj-card p { font-size: 0.82rem; color: #b0b0c8; }
+
+  .back-top { position: fixed; bottom: 2rem; right: 2rem; background: var(--accent); color: var(--bg); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; border-radius: 2px; text-decoration: none; font-weight: 700; }
+
+  @media (max-width: 600px) { .pro-con { grid-template-columns: 1fr; } nav { gap: 1rem; } }
+</style>
+</head>
+<body>
+
+<!-- ===== PASSWORD GATE ===== -->
+<div id="gate">
+  <div class="gate-lock">🔒</div>
+  <div class="gate-logo">IAL A2 Economics · Chapter 2</div>
+  <h2 class="gate-title">Revenue, Costs<br><span>&amp; Profits</span></h2>
+  <p class="gate-sub">Enter your access password to unlock the full notes.</p>
+  <div class="gate-input-wrap">
+    <input id="pwInput" type="password" placeholder="Enter password..." autocomplete="off" />
+    <button id="pwBtn" onclick="checkPw()">UNLOCK</button>
+  </div>
+  <span id="pwError">✕ Incorrect password. Try again.</span>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div id="content">
+
+<nav>
+  <span class="logo">IAL A2 ECON — CH.2</span>
+  <a href="#s1">Revenue</a>
+  <a href="#s2">Costs</a>
+  <a href="#s3">Economies of Scale</a>
+  <a href="#s4">Profits & Losses</a>
+  <a href="#pastpaper">Past Papers</a>
+  <a href="#twenty">20-Mark Qs</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Edexcel IAL A2 Economics · Unit 3 · Chapter 2</div>
+  <h1>Revenue, Costs<br><span>&amp; Profits</span></h1>
+  <p class="hero-sub">Complete exam notes covering revenue concepts, short & long-run costs, economies of scale, and profit/loss — plus model answers and the 10 most tested 20-mark questions.</p>
+</div>
+
+<main>
+
+<!-- ============================== -->
+<!-- SECTION 1: REVENUE -->
+<!-- ============================== -->
+<div class="section-block" id="s1">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">01</span>
+    <span class="section-title">Revenue</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Revenue Formulae & Definitions</h2>
+
+    <div class="def-box"><strong>Total Revenue (TR):</strong> The total income received by a firm from selling its output. TR = Price × Quantity (P × Q).</div>
+    <div class="formula">TR = P × Q <span>// e.g. P = £10, Q = 500 → TR = £5,000</span></div>
+
+    <div class="def-box"><strong>Average Revenue (AR):</strong> Revenue per unit sold. AR = TR ÷ Q. Importantly, AR = Price (P) — the demand curve IS the AR curve.</div>
+    <div class="formula">AR = TR / Q = P <span>// AR curve = Demand curve (downward sloping under imperfect competition)</span></div>
+
+    <div class="def-box"><strong>Marginal Revenue (MR):</strong> The additional revenue gained from selling one more unit of output. MR = ΔTR ÷ ΔQ.</div>
+    <div class="formula">MR = ΔTR / ΔQ <span>// Under perfect competition: MR = AR = P (horizontal demand curve)</span>
+<span>// Under imperfect competition: MR < AR (MR curve falls twice as steeply as AR)</span></div>
+
+    <h3>Relationship Between TR, AR and MR</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Output (Q)</th><th>Price (AR) £</th><th>TR (£)</th><th>MR (£)</th></tr>
+      <tr><td>0</td><td>10</td><td>0</td><td>—</td></tr>
+      <tr><td>1</td><td>9</td><td>9</td><td>9</td></tr>
+      <tr><td>2</td><td>8</td><td>16</td><td>7</td></tr>
+      <tr><td>3</td><td>7</td><td>21</td><td>5</td></tr>
+      <tr><td>4</td><td>6</td><td>24</td><td>3</td></tr>
+      <tr><td>5</td><td>5</td><td>25</td><td>1</td></tr>
+      <tr><td>6</td><td>4</td><td>24</td><td>-1</td></tr>
+    </table>
+    </div>
+    <p>Key observations: ① TR is maximised when MR = 0 (output = 5 above). ② As price falls (moving along the demand curve), MR falls faster — at every output level MR is below AR. ③ When MR is positive, TR is rising. When MR is negative, TR is falling.</p>
+    <div class="exam-tip">The MR curve bisects the horizontal axis at the midpoint between the origin and where AR hits the axis. This is a key diagram fact — examiners award marks for accurately positioning MR on a diagram.</div>
+
+    <h2>Price Elasticity of Demand (PED) and Revenue</h2>
+    <div class="def-box"><strong>PED:</strong> Measures the responsiveness of quantity demanded to a change in price. PED = % ΔQd ÷ % ΔP.</div>
+    <div class="formula">PED = % change in Qd / % change in P <span>// PED is always negative (inverse P-Q relationship); we use absolute value</span></div>
+
+    <h3>PED and TR Relationship — Critical Table</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>PED Value</th><th>Elasticity</th><th>Price Rise → TR</th><th>Price Cut → TR</th><th>MR sign</th></tr>
+      <tr><td>|PED| > 1</td><td>Elastic</td><td>TR FALLS</td><td>TR RISES</td><td>Positive</td></tr>
+      <tr><td>|PED| = 1</td><td>Unit elastic</td><td>TR unchanged</td><td>TR unchanged</td><td>Zero (MR=0)</td></tr>
+      <tr><td>|PED| < 1</td><td>Inelastic</td><td>TR RISES</td><td>TR FALLS</td><td>Negative</td></tr>
+    </table>
+    </div>
+
+    <p><strong>Key insight:</strong> A profit-maximising firm should never produce in the inelastic section of its demand curve, because MR is negative there — it can always increase TR by reducing output (cutting price moves into elastic range). Revenue-maximising firms operate where MR = 0, i.e. where PED = 1 (unit elastic).</p>
+
+    <div class="exam-tip">PED calculation example: Price rises from £8 to £10 (+25%). Quantity falls from 100 to 80 (-20%). PED = -20% / +25% = -0.8. |PED| = 0.8 (inelastic) → TR rises. Always show the calculation step-by-step in the exam.</div>
+
+    <h3>Worked PED & Revenue Calculation</h3>
+    <p>A firm charges £20 and sells 200 units. TR = £4,000. PED = -2 (elastic). If price rises by 10% to £22:</p>
+    <p>% ΔQd = PED × % ΔP = -2 × 10% = -20%. New Q = 200 × 0.8 = 160 units. New TR = £22 × 160 = £3,520. TR has FALLEN by £480. This confirms: elastic demand + price rise = TR falls.</p>
+
+  </div>
+</div>
+
+
+<!-- ============================== -->
+<!-- SECTION 2: COSTS -->
+<!-- ============================== -->
+<div class="section-block" id="s2">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">02</span>
+    <span class="section-title">Costs</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Cost Definitions & Formulae</h2>
+
+    <div class="def-box"><strong>Total Fixed Cost (TFC):</strong> Costs that do not vary with output in the short run — e.g. rent, machinery depreciation, insurance. TFC is constant regardless of Q.</div>
+    <div class="def-box"><strong>Total Variable Cost (TVC):</strong> Costs that vary directly with output — e.g. raw materials, hourly labour. TVC rises as Q rises.</div>
+    <div class="def-box"><strong>Total Cost (TC):</strong> TC = TFC + TVC</div>
+    <div class="formula">TC = TFC + TVC
+AFC = TFC / Q        <span>// Average Fixed Cost — always falls as Q rises (spreading fixed costs)</span>
+AVC = TVC / Q        <span>// Average Variable Cost — U-shaped due to diminishing returns</span>
+ATC = TC / Q         <span>// Also written AC — Average Total Cost = AFC + AVC</span>
+MC  = ΔTC / ΔQ       <span>// Marginal Cost — cost of one more unit</span></div>
+
+    <h3>Numerical Example</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Q</th><th>TFC</th><th>TVC</th><th>TC</th><th>AFC</th><th>AVC</th><th>ATC</th><th>MC</th></tr>
+      <tr><td>0</td><td>100</td><td>0</td><td>100</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>1</td><td>100</td><td>40</td><td>140</td><td>100</td><td>40</td><td>140</td><td>40</td></tr>
+      <tr><td>2</td><td>100</td><td>70</td><td>170</td><td>50</td><td>35</td><td>85</td><td>30</td></tr>
+      <tr><td>3</td><td>100</td><td>90</td><td>190</td><td>33.3</td><td>30</td><td>63.3</td><td>20</td></tr>
+      <tr><td>4</td><td>100</td><td>120</td><td>220</td><td>25</td><td>30</td><td>55</td><td>30</td></tr>
+      <tr><td>5</td><td>100</td><td>170</td><td>270</td><td>20</td><td>34</td><td>54</td><td>50</td></tr>
+      <tr><td>6</td><td>100</td><td>240</td><td>340</td><td>16.7</td><td>40</td><td>56.7</td><td>70</td></tr>
+    </table>
+    </div>
+    <p>Notice: MC falls then rises (reflecting increasing then diminishing returns). MC intersects AVC and ATC at their minimum points — this is a critical diagram feature.</p>
+
+    <h2>Law of Diminishing Returns (Short Run)</h2>
+    <div class="def-box"><strong>Law of Diminishing (Marginal) Returns:</strong> As successive units of a variable factor (e.g. labour) are added to a fixed factor (e.g. capital/land), the marginal product of the variable factor will eventually diminish. This is a SHORT-RUN concept — at least one factor is fixed.</div>
+    <p><strong>Three stages of production:</strong></p>
+    <p>① <strong>Increasing returns:</strong> Adding workers increases output more than proportionally — specialisation and division of labour benefits. MP is rising. ② <strong>Diminishing returns:</strong> Each additional worker adds positive but declining extra output — workers start getting in each other's way; fixed capital becomes a bottleneck. MP is falling but positive. ③ <strong>Negative returns:</strong> An additional worker actually reduces total output — too crowded. MP is negative.</p>
+    <div class="exam-tip">The short-run cost curves are DERIVED from the production function. When MP rises → MC falls. When MP falls → MC rises. When MP is at maximum → MC is at minimum. This link between productivity and costs is frequently examined.</div>
+
+    <h2>Derivation of Short-Run Cost Curves</h2>
+    <h3>Link Between MP, AP and Costs</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Production concept</th><th>Cost concept</th><th>Relationship</th></tr>
+      <tr><td>Marginal Product (MP)</td><td>Marginal Cost (MC)</td><td>MP ↑ → MC ↓; MP ↓ → MC ↑; MP max → MC min</td></tr>
+      <tr><td>Average Product (AP)</td><td>Average Variable Cost (AVC)</td><td>AP ↑ → AVC ↓; AP ↓ → AVC ↑; AP max → AVC min</td></tr>
+      <tr><td>Total Product (TP)</td><td>Total Variable Cost (TVC)</td><td>TP rises at increasing rate → TVC rises at decreasing rate; TP rises at decreasing rate → TVC rises at increasing rate</td></tr>
+    </table>
+    </div>
+    <p><strong>Key diagram relationships:</strong> MC cuts AVC and ATC at their minimum points. AFC continuously falls (hyperbola shape). ATC = AVC + AFC, so ATC is always above AVC; gap narrows as Q rises (AFC falls).</p>
+
+    <h2>Short-Run vs Long-Run Costs</h2>
+    <div class="def-box"><strong>Short run:</strong> At least one factor of production is fixed. Firms can only change variable inputs. Diminishing returns apply.</div>
+    <div class="def-box"><strong>Long run:</strong> All factors of production are variable. Firms can change scale of operations. Economies and diseconomies of scale apply instead of diminishing returns.</div>
+    <p>The Long-Run Average Cost (LRAC) curve is an envelope of all possible short-run ATC curves — each SRATC curve represents a different plant size. The LRAC is tangent to each SRATC curve, forming the smooth U-shape (or L-shape in some industries).</p>
+    <div class="exam-tip">Common exam trap: <strong>Diminishing returns ≠ diseconomies of scale.</strong> Diminishing returns are a SHORT-RUN phenomenon (fixed factor). Diseconomies of scale are a LONG-RUN phenomenon (all factors variable, firm simply too large). Always specify which run you are discussing.</div>
+
+  </div>
+</div>
+
+
+<!-- ============================== -->
+<!-- SECTION 3: ECONOMIES OF SCALE -->
+<!-- ============================== -->
+<div class="section-block" id="s3">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">03</span>
+    <span class="section-title">Economies &amp; Diseconomies of Scale</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Long-Run Average Cost Curve & Economies of Scale</h2>
+    <div class="def-box"><strong>Economies of Scale (EoS):</strong> As a firm increases its scale of production in the long run, average costs fall. Shown by the downward-sloping section of the LRAC curve.</div>
+    <div class="def-box"><strong>Diseconomies of Scale (DoS):</strong> As a firm grows beyond an optimal size, average costs begin to rise. Shown by the upward-sloping section of the LRAC curve.</div>
+    <div class="def-box"><strong>Minimum Efficient Scale (MES):</strong> The lowest level of output at which a firm fully exploits all available economies of scale — the minimum point of the LRAC curve. Firms at MES have the lowest possible average cost.</div>
+    <p>Industries with high MES relative to market size tend toward natural monopoly or oligopoly (e.g. utilities, railways). Industries with low MES support many small competitors (e.g. hairdressing, catering).</p>
+
+    <h2>Internal vs External Economies of Scale</h2>
+    <div class="def-box"><strong>Internal EoS:</strong> Arise from the growth of the firm itself — specific to one firm, regardless of what happens in the industry.</div>
+    <div class="def-box"><strong>External EoS:</strong> Arise from the growth of the industry as a whole — benefit ALL firms in the industry, even small ones.</div>
+
+    <h3>Sources of Internal Economies of Scale</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Type</th><th>Explanation</th><th>Example</th></tr>
+      <tr><td>Technical</td><td>Larger firms can use specialised capital, automation, and production-line methods. Indivisibilities — some machinery only viable at large scale. The cube-square rule (doubling dimensions → 8× volume but 4× surface area cost).</td><td>A car factory: robot assembly lines only cost-effective at high volumes</td></tr>
+      <tr><td>Purchasing/Buying</td><td>Bulk-buying discounts from suppliers — monopsony power over inputs. Lower cost per unit of raw material or components.</td><td>Tesco negotiating lower prices from food suppliers vs corner shop</td></tr>
+      <tr><td>Financial</td><td>Large firms can borrow at lower interest rates (less default risk) and access capital markets (issue bonds/shares). Lower cost of capital.</td><td>FTSE 100 company issuing bonds at 3% vs small firm borrowing at 8%</td></tr>
+      <tr><td>Managerial</td><td>Large firms can employ specialist managers (HR director, CFO, marketing director) — spreading fixed management cost over more output. Division of labour in management.</td><td>Dedicated legal team vs small firm paying expensive external solicitors per case</td></tr>
+      <tr><td>Marketing</td><td>Fixed costs of advertising (TV campaigns, brand development) spread over larger output — lower marketing cost per unit. One campaign reaches many customers.</td><td>Nike global ad campaign cost per unit is tiny given millions of products sold</td></tr>
+      <tr><td>Risk-Bearing</td><td>Large firms diversify product range and markets — spreading risk. One product failing doesn't threaten the whole firm. Also applies to R&D — large portfolio of projects.</td><td>Unilever has 400+ brands — failure of one brand doesn't sink company</td></tr>
+    </table>
+    </div>
+
+    <h3>Sources of External Economies of Scale</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Type</th><th>Explanation</th><th>Example</th></tr>
+      <tr><td>Availability of skilled labour</td><td>As an industry clusters in a region, specialist training courses, apprenticeships, and local labour markets develop — all firms benefit from a skilled workforce without training from scratch.</td><td>Silicon Valley tech workers; City of London finance professionals</td></tr>
+      <tr><td>Access to transport links</td><td>Industry concentration encourages government and private investment in infrastructure (ports, roads, rail) serving all firms in the area.</td><td>Port of Felixstowe infrastructure benefits all firms importing/exporting</td></tr>
+      <tr><td>Sharing knowledge</td><td>Industry clusters enable spillover of knowledge through professional networks, conferences, and movement of workers between firms — all firms benefit from shared R&D and innovation.</td><td>Cambridge biotech cluster; Hollywood film industry shared expertise</td></tr>
+    </table>
+    </div>
+
+    <h2>Diseconomies of Scale</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Source</th><th>Explanation</th></tr>
+      <tr><td>Communication problems</td><td>As firms grow, communication across layers of management becomes slower, more distorted, and more costly. Instructions from top management may not reach shop-floor workers accurately — leading to errors and inefficiency. Too many meetings, emails, sign-offs required.</td></tr>
+      <tr><td>Coordination problems</td><td>Managing thousands of workers across multiple departments, factories, or countries becomes extremely complex. Divisions may work at cross-purposes; supply chains become difficult to coordinate. Decision-making slows down (bureaucracy).</td></tr>
+      <tr><td>X-inefficiency</td><td>Without competitive pressure, large dominant firms (especially those with monopoly power) may become slack — managers and workers put in less effort, waste resources, or pursue personal objectives rather than cost-minimisation. Costs rise above the minimum possible level.</td></tr>
+    </table>
+    </div>
+    <div class="exam-tip">X-inefficiency (Leibenstein, 1966) is a favourite examiner concept — it links diseconomies of scale to the principal-agent problem. Large firms face less competitive pressure → managers satisfice → costs rise unnecessarily. Always name Leibenstein for evaluation marks.</div>
+
+  </div>
+</div>
+
+
+<!-- ============================== -->
+<!-- SECTION 4: PROFITS & LOSSES -->
+<!-- ============================== -->
+<div class="section-block" id="s4">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">04</span>
+    <span class="section-title">Profits &amp; Losses</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Types of Profit</h2>
+    <div class="def-box"><strong>Normal Profit:</strong> The minimum level of profit required to keep a firm in its current industry in the long run — just enough to cover opportunity cost. It is included in the firm's costs as it represents the return needed to prevent resources moving elsewhere. When TR = TC (including normal profit), the firm makes zero economic profit.</div>
+    <div class="def-box"><strong>Supernormal Profit (Abnormal/Economic Profit):</strong> Any profit above and beyond normal profit. Occurs when TR > TC (where TC includes normal profit). Supernormal profit attracts new entrants in competitive markets, eventually competing it away to normal profit in the long run.</div>
+    <div class="def-box"><strong>Loss:</strong> When TR < TC — the firm is not even covering its total costs including normal profit. In the short run, a firm may continue operating at a loss if it covers its variable costs (contribution to fixed costs). In the long run, persistent losses lead to exit.</div>
+
+    <div class="formula">Profit = TR - TC     <span>// Economic profit (supernormal if positive, loss if negative)</span>
+Normal profit: TR = TC (economic profit = 0) — firm survives but earns no supernormal profit
+Supernormal: TR > TC → economic profit > 0
+Loss: TR &lt; TC → economic profit &lt; 0</div>
+
+    <h2>Short-Run and Long-Run Shutdown Points</h2>
+
+    <h3>Short-Run Shutdown Point</h3>
+    <div class="def-box"><strong>Short-run shutdown point:</strong> A firm should shut down in the short run if TR < TVC, i.e. if Price (AR) < AVC. If the firm cannot cover its variable costs, every unit produced makes the loss worse — better to produce nothing and just pay fixed costs.</div>
+    <p><strong>Logic:</strong> In the short run, fixed costs are sunk (unavoidable whether or not the firm produces). As long as P ≥ AVC, the firm makes a contribution toward fixed costs — it is better to operate and minimise losses than shut down entirely.</p>
+    <div class="formula">Short-run shutdown: P &lt; AVC (or AR &lt; AVC)
+Short-run loss-minimising: AVC ≤ P &lt; ATC  <span>// Firm operates, making a loss but covering variable costs</span>
+Short-run normal/supernormal: P ≥ ATC</div>
+
+    <h3>Long-Run Shutdown Point</h3>
+    <div class="def-box"><strong>Long-run shutdown point:</strong> A firm exits the industry in the long run if TR < TC, i.e. if Price (AR) < LRAC. In the long run, ALL costs are variable — there are no sunk costs to justify continuing. The firm must cover all costs including normal profit to remain.</div>
+    <div class="formula">Long-run shutdown: P &lt; LRAC (firm exits industry)
+Long-run equilibrium (competitive): P = LRAC min → normal profit only</div>
+
+    <div class="table-wrap">
+    <table>
+      <tr><th>Condition</th><th>Short Run</th><th>Long Run</th></tr>
+      <tr><td>P ≥ ATC</td><td>Normal or supernormal profit → continue</td><td>Normal or supernormal profit → continue; attracts entry</td></tr>
+      <tr><td>AVC ≤ P &lt; ATC</td><td>Loss but covers variable costs → continue (minimise loss)</td><td>Loss → exit industry</td></tr>
+      <tr><td>P &lt; AVC</td><td>Shut down immediately (loss exceeds fixed costs)</td><td>Exit industry</td></tr>
+    </table>
+    </div>
+
+    <div class="exam-tip">The distinction between short-run and long-run shutdown is a very common 4-8 mark question. Always state: short run → shut down if P &lt; AVC; long run → shut down if P &lt; LRAC. Explain the role of sunk/fixed costs in the short-run decision.</div>
+
+    <h3>Supernormal Profit and Market Entry</h3>
+    <p>Supernormal profit acts as a <strong>signal</strong> in competitive markets — it attracts new entrants who increase supply, driving price down until only normal profit remains (long-run equilibrium). In markets with <strong>barriers to entry</strong> (e.g. monopoly), supernormal profit can persist in the long run because new entrants cannot compete.</p>
+    <p>This distinction between short-run and long-run profit is central to analysing different market structures (perfect competition vs monopoly/oligopoly) — linking Chapter 2 to the market structures chapters.</p>
+
+  </div>
+</div>
+
+
+<!-- ============================== -->
+<!-- PAST PAPER QUESTIONS -->
+<!-- ============================== -->
+<div class="section-block" id="pastpaper">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">PP</span>
+    <span class="section-title">Past Paper Questions &amp; Model Answers</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1.5rem;">Click each question to reveal the model answer. Try answering first before revealing. ↓</p>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain the relationship between marginal cost and average total cost curves.</span>
+        <span class="tag tag-yr">Jun 2019</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section">
+          <h4>Model Answer</h4>
+          <p>When marginal cost (MC) is below average total cost (ATC), each additional unit costs less than the average — so ATC is pulled down (ATC falls). When MC is above ATC, each additional unit costs more than the average — so ATC is pulled up (ATC rises). Therefore, MC must pass through the minimum point of ATC. This is a mathematical necessity — the same logic as any marginal-average relationship (e.g. a student scoring above their average increases the average; scoring below decreases it).</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark: MC below ATC → ATC falling. 1 mark: MC above ATC → ATC rising. 1 mark: MC passes through minimum of ATC. 1 mark: correct explanation of the mathematical logic or analogy.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain what is meant by the 'law of diminishing returns' and how it affects short-run cost curves.</span>
+        <span class="tag tag-yr">Jan 2021</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section">
+          <h4>Model Answer</h4>
+          <p>The law of diminishing returns states that as successive units of a variable factor (typically labour) are added to a fixed factor (such as capital or land), the marginal product of the variable factor will eventually decline. This is a short-run concept because at least one factor is fixed. As marginal product falls, each additional unit of output requires proportionally more of the variable input — meaning the marginal cost of production rises. This is why the MC curve is U-shaped: initially, increasing returns lead to falling MC; then diminishing returns cause MC to rise.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark for definition (variable factor added to fixed factor). 1 mark: marginal product eventually falls. 1 mark: link to rising MC (falling MP → rising MC). 1 mark: explanation of U-shape of MC.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">8 MARKS</span>
+        <span class="q-text">Explain TWO internal economies of scale that a large supermarket might benefit from.</span>
+        <span class="tag tag-yr">Jun 2022</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section">
+          <h4>Model Answer</h4>
+          <p><strong>Purchasing economies:</strong> A large supermarket like Tesco buys goods in enormous volumes from suppliers. This gives it significant monopsony power — the ability to demand lower prices per unit from suppliers through bulk-buying contracts. As a result, the cost per unit of goods sold falls substantially compared to a small corner shop paying standard retail prices for inputs. This lowers the supermarket's average costs and allows it to offer competitive prices to consumers while maintaining profit margins.</p>
+          <p><strong>Marketing economies:</strong> A large supermarket spends millions on national advertising campaigns (TV, digital, billboards). However, this fixed marketing cost is spread across hundreds of millions of units of sales. The marketing cost per unit sold is therefore tiny — far lower than a small independent retailer who may spend a similar proportion of revenue on advertising but at a much higher per-unit cost. Brand recognition built by mass advertising also drives higher footfall, further reducing average costs through greater capacity utilisation.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 4 marks per EoS: 1 mark naming it; 2 marks explaining the mechanism linking scale to falling average cost; 1 mark developed application to supermarket context. Generic answers without supermarket application capped at 6/8.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Distinguish between normal profit and supernormal profit.</span>
+        <span class="tag tag-yr">Jun 2020</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section">
+          <h4>Model Answer</h4>
+          <p>Normal profit is the minimum return required to keep a firm in its current industry in the long run — it represents the opportunity cost of the entrepreneur's resources and is included within the firm's total costs. It occurs when TR = TC (economic profit = zero). Supernormal profit (also called abnormal or economic profit) is any profit above normal profit — it occurs when TR > TC (where TC already includes normal profit). Supernormal profit acts as a signal attracting new firms into competitive markets, eventually competing it away to normal profit. In markets with barriers to entry, supernormal profit can persist in the long run.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark each: normal profit definition; supernormal profit definition; distinction (TR = TC vs TR > TC); consequence (entry/barriers to entry). Must show contrast not just two definitions to access full 4 marks.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">8 MARKS</span>
+        <span class="q-text">Using a diagram, explain the short-run shutdown point for a firm.</span>
+        <span class="tag tag-yr">Jan 2019</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section">
+          <h4>Model Answer</h4>
+          <p><strong>Diagram:</strong> Draw a standard short-run cost diagram with MC, AVC, and ATC curves (all U-shaped, with MC cutting both at their minimum). Draw a horizontal price line (AR = MR under perfect competition) below the minimum of ATC but above the minimum of AVC. Label the shutdown point as the minimum of the AVC curve.</p>
+          <p><strong>Explanation:</strong> A firm shuts down in the short run when the price (average revenue) falls below its average variable cost (AVC). At this point, the firm cannot even cover the variable cost of each unit produced — every unit sold increases the total loss above the level of fixed costs alone. It is therefore better to produce zero output and simply pay the unavoidable fixed costs. The shutdown point is where P = AVC minimum. Between P = AVC min and P = ATC min, the firm makes a loss but continues operating because it at least covers variable costs and makes a contribution toward fixed costs, minimising its total loss.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> Up to 3 marks for an accurate, labelled diagram. 1 mark: P &lt; AVC → shut down. 1 mark: P between AVC and ATC → continue at loss. 1 mark: explanation of sunk fixed costs. 1 mark: development (contribution toward fixed costs).</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Calculate total revenue, marginal revenue and average revenue given: at Q=4, P=£12; at Q=5, P=£10.</span>
+        <span class="tag tag-yr">Specimen</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section">
+          <h4>Model Answer</h4>
+          <p>At Q=4: TR = P × Q = £12 × 4 = £48. AR = TR/Q = £48/4 = £12 (= Price).</p>
+          <p>At Q=5: TR = £10 × 5 = £50. AR = £50/5 = £10 (= Price).</p>
+          <p>MR (going from Q=4 to Q=5) = ΔTR/ΔQ = (£50 − £48) / (5 − 4) = £2/1 = £2.</p>
+          <p>Note: MR (£2) is well below AR (£10) at Q=5 — confirming the downward-sloping demand curve relationship where MR falls faster than AR.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark each: TR at Q=4; TR at Q=5; AR at either point (with explanation that AR=P); MR calculation with correct formula shown.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================== -->
+<!-- 10 MOST COMMON 20-MARK Qs -->
+<!-- ============================== -->
+<div class="section-block" id="twenty">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">20M</span>
+    <span class="section-title">Top 10 Most Common 20-Mark Questions</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:2rem;">Full essay plans with key arguments, counterarguments, and evaluative conclusions for Band 4 marks. ↓</p>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q1. Evaluate the view that economies of scale are the most important reason for the growth of large firms.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>FOR (EoS as most important):</strong> Purchasing, technical, financial, managerial, marketing, risk-bearing economies all lower LRAC as the firm grows. Lower average costs → competitive advantage → higher profit margins → retained profit funds further growth. In capital-intensive industries (steel, automotive, aerospace), technical EoS are enormous — MES is very high, favouring large-scale production. Financial EoS: large firms access cheaper capital, enabling investment others cannot afford. Evidence: global multinationals (Amazon, Toyota) achieve average costs domestic firms cannot match.</p>
+          <p><strong>AGAINST / alternative reasons for growth:</strong> ① Market power motive: firms grow to gain pricing power and reduce competition — not purely cost-driven. ② Managerial objectives (empire building, revenue maximisation): managers grow firms for personal prestige/salary, not EoS. ③ Diversification of risk (conglomerate mergers) — not EoS-driven. ④ Access to technology/IP through acquisition. ⑤ Government policy favouring national champions. ⑥ Network effects (tech firms): value of platform rises with each user — growth driven by demand-side scale, not supply-side cost reduction.</p>
+          <p><strong>Evaluation:</strong> EoS are most significant in manufacturing and capital-intensive industries where technical economies are large and MES is high relative to market size. In service industries or tech/platform businesses, other motivations (market power, network effects, managerial objectives) may dominate. The relative importance of EoS depends on the industry. Furthermore, even where EoS are the motivation for growth, diseconomies of scale may eventually emerge — growth beyond MES raises costs again, suggesting EoS alone cannot explain unlimited firm expansion.</p>
+          <p><strong>Conclusion:</strong> EoS are the primary economic rationale for firm growth, particularly in traditional industries, but they are not universally the most important reason in all contexts. A fully qualified answer identifies the industry type and firm ownership structure as key determinants of which growth motive dominates.</p>
+        </div>
+        <div class="mark-scheme"><strong>Key evaluative move:</strong> Distinguish industries — heavy manufacturing vs services vs tech platforms. EoS matter most where capital intensity is high and MES is large relative to market size.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q2. "Firms should always try to reach their minimum efficient scale." Evaluate this view.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>FOR reaching MES:</strong> At MES, the firm fully exploits all internal EoS → lowest possible LRAC → maximum competitiveness on cost. Firms below MES face a cost disadvantage against larger rivals — in price-competitive markets this threatens survival. MES firms can price more aggressively, capture market share, and generate higher profit margins. In globalised markets, reaching MES may be necessary to compete with foreign firms that have already done so.</p>
+          <p><strong>AGAINST (when NOT reaching MES is rational):</strong> ① Market too small: if the total market demand is smaller than MES output, the firm cannot profitably reach MES — forced to operate below it or serve a niche at higher cost. ② Owner objectives: small businesses may prefer to stay below MES to maintain control, personal service, or lifestyle goals. ③ Differentiation strategy: firms competing on quality, brand, or uniqueness (luxury goods, artisanal products) can charge premium prices that offset higher average costs — no need to reach MES. ④ Diseconomies of scale beyond MES: reaching MES is desirable but growing beyond it raises costs again (communication and coordination problems, X-inefficiency). ⑤ Dynamic vs static efficiency: small innovative firms below MES may generate more dynamic efficiency (new products, processes) than cost-minimising large firms at MES.</p>
+          <p><strong>Conclusion:</strong> Reaching MES is most important in price-competitive, commodity-like markets where cost leadership is the primary competitive strategy. It is less critical in differentiated markets where firms compete on quality, service, or innovation. The "should always" qualifier in the statement is too absolute — context (industry, market structure, owner objectives, competitive strategy) determines whether reaching MES is necessary or even desirable.</p>
+        </div>
+        <div class="mark-scheme"><strong>Must include:</strong> Definition of MES, diagram showing LRAC with MES marked, and industry-specific examples. Luxury/niche vs commodity contrast is the strongest evaluative point.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q3. Evaluate the significance of diseconomies of scale in explaining why firms do not continue to grow indefinitely.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>How diseconomies explain limits to growth:</strong> Communication problems: multi-layered hierarchies distort information; management response time slows. Coordination problems: scheduling, logistics, supply chain management across thousands of employees and global operations becomes unmanageable — bureaucracy rises faster than output. X-inefficiency (Leibenstein): reduced competitive pressure in large dominant firms allows managerial slack, wasted resources, and higher costs than necessary. As LRAC turns upward beyond MES, continued growth becomes unprofitable — rational firms stop expanding.</p>
+          <p><strong>Counter-evaluation (other limits to growth):</strong> ① Market saturation: demand constraint — there may simply not be enough customers to justify further expansion. ② Regulatory limits: competition authorities (CMA, EU Commission) block mergers beyond a certain market share. ③ Financial constraints: even large firms face borrowing limits; shareholder reluctance to fund risky expansion. ④ Managerial objectives: owners may choose to stop growing — satisficing. ⑤ The LRAC curve may be L-shaped in some industries (constant returns to scale over a wide range) — diseconomies may not materialise at all within realistic scales of operation.</p>
+          <p><strong>Evaluation of diseconomies:</strong> Empirical evidence on diseconomies is mixed — many very large firms (Amazon, Walmart) continue to grow without visible rising average costs, suggesting modern management techniques, technology (ERP systems, AI logistics), and decentralised structures can delay or avoid traditional diseconomies. Diseconomies are most likely in firms with rigid hierarchies and slow communication — less applicable to modern flat or networked organisations.</p>
+          <p><strong>Conclusion:</strong> Diseconomies of scale are a theoretically important reason why firms don't grow indefinitely, but they are not the only or necessarily dominant constraint in modern firms. Market size, regulatory limits, and owner objectives may bind before diseconomies do. The empirical relevance of diseconomies depends heavily on organisational structure and technology.</p>
+        </div>
+        <div class="mark-scheme"><strong>Include Leibenstein (1966)</strong> for X-inefficiency and note the L-shaped LRAC debate — many empirical studies find constant returns over a wide range, undermining the U-shaped LRAC assumption.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q4. Evaluate the relationship between price elasticity of demand and a firm's total revenue.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Core relationship:</strong> When demand is price elastic (|PED| > 1): a price rise reduces TR (% ΔQ > % ΔP); a price cut raises TR. When demand is price inelastic (|PED| &lt; 1): a price rise raises TR; a price cut reduces TR. TR is maximised where |PED| = 1 (unit elastic, MR = 0). This has direct implications for pricing strategy — firms with inelastic demand (e.g. addictive goods, necessities, products with few substitutes) should raise prices to increase TR; firms with elastic demand should cut prices.</p>
+          <p><strong>Application — pricing strategy:</strong> Profit-maximising firms do NOT simply maximise TR — they maximise profit (MC = MR). But revenue maximisers (Baumol) target the unit elastic point. Price discrimination exploits different PED segments — lower prices in elastic segments, higher in inelastic. Firms can manipulate PED through branding (makes demand more inelastic), loyalty programmes, and product differentiation.</p>
+          <p><strong>Evaluation — limits of the PED-TR relationship:</strong> ① PED is difficult to measure accurately — based on historical data that may not reflect future conditions. ② PED changes along a linear demand curve — elastic at high prices, inelastic at low prices. ③ Cross-price and income elasticity also affect TR — PED alone is insufficient. ④ TR maximisation ≠ profit maximisation — a firm may increase TR while reducing profit if costs rise more than proportionally. ⑤ Dynamic markets: demand conditions change rapidly; PED estimated today may be outdated. ⑥ Price changes signal quality — cutting price may reduce TR if consumers interpret lower price as lower quality (Veblen/luxury goods).</p>
+          <p><strong>Conclusion:</strong> The PED-TR relationship is fundamental to pricing theory and business strategy. It is most directly useful for firms with market power (imperfect competitors) who face downward-sloping demand curves. For price-taking firms under perfect competition, P is given (MR = AR = P) and TR simply rises with Q — PED considerations don't directly apply. The relationship is a powerful analytical tool but must be used alongside cost analysis for full profit decisions.</p>
+        </div>
+        <div class="mark-scheme"><strong>Draw the TR curve</strong> showing TR rising then falling, with maximum at MR=0/unit elastic point. Diagrams that correctly connect PED to the TR curve earn significant marks.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q5. Evaluate whether internal economies of scale are more significant than external economies of scale for businesses.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Internal EoS advantages:</strong> Exclusive to the growing firm — provide competitive advantage over rivals in the same industry. Technical, purchasing, financial, managerial, marketing, and risk-bearing economies all directly lower the firm's own LRAC. They are under the firm's control — management can actively pursue mergers, capital investment, or bulk purchasing to realise them. Firms in all industries and locations can potentially access internal EoS.</p>
+          <p><strong>External EoS advantages:</strong> Available to ALL firms in the industry — even small firms benefit from industry clustering (skilled labour pool, transport infrastructure, knowledge sharing) without incurring the fixed costs of growth. Small firms that cannot achieve internal EoS may still compete effectively if external EoS are strong. Particularly important in high-tech clusters (Silicon Valley, Cambridge), financial centres (City of London), and creative industries.</p>
+          <p><strong>Comparison and evaluation:</strong> Internal EoS are more significant for large firms because they provide exclusive competitive advantage — external EoS are available to rivals too, so they don't differentiate the firm. However, for small firms, external EoS may be the primary source of cost reduction. In global industries (e.g. semiconductor manufacturing in Taiwan — TSMC), the scale of external EoS (skilled engineering graduates, government R&D support, specialised suppliers) is enormous and rivals internal EoS. The relative significance also depends on the industry: external EoS dominate in geographically clustered industries; internal EoS dominate in capital-intensive manufacturing.</p>
+          <p><strong>Conclusion:</strong> For large firms pursuing cost leadership, internal EoS are generally more significant because they confer exclusive cost advantages. For small/medium firms, external EoS may be equally or more significant. The question cannot be answered in the abstract — industry structure and firm size are the decisive contextual factors.</p>
+        </div>
+        <div class="mark-scheme"><strong>Must include:</strong> The key distinction that internal EoS provide competitive advantage while external EoS benefit all firms — this is the core evaluative point the examiner is looking for.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q6. "The law of diminishing returns means firms will always face rising costs in the long run." Evaluate this statement.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>The statement is incorrect — explain why:</strong> The law of diminishing returns is a SHORT-RUN phenomenon. It applies when at least one factor is fixed (e.g. capital). As variable inputs increase beyond a point, marginal productivity falls → MC rises in the short run. In the long run, ALL factors are variable — there are NO fixed factors. Therefore, diminishing returns by definition cannot apply in the long run.</p>
+          <p><strong>What determines long-run costs:</strong> In the long run, cost behaviour is determined by returns to scale: ① Increasing returns to scale (IRS): doubling all inputs more than doubles output → LRAC falls (economies of scale). ② Constant returns to scale (CRS): doubling all inputs exactly doubles output → LRAC constant. ③ Decreasing returns to scale (DRS): doubling all inputs less than doubles output → LRAC rises (diseconomies of scale). DRS, not diminishing returns, explains rising long-run costs.</p>
+          <p><strong>Evaluation — when do long-run costs rise:</strong> In practice, many industries exhibit L-shaped LRAC curves (constant returns over a wide range) rather than eventually rising costs — suggesting diseconomies are rare or avoidable in modern firms. However, for very large firms, coordination and communication costs do eventually rise, causing the LRAC to turn upward. Whether this constitutes "always" is debatable — many studies find constant or even falling long-run average costs well beyond current industry scales.</p>
+          <p><strong>Conclusion:</strong> The statement commits a fundamental conceptual error — conflating short-run diminishing returns with long-run cost behaviour. In the long run, costs may fall (EoS), stay constant, or rise (diseconomies) depending on returns to scale. There is no automatic tendency for long-run costs to rise due to diminishing returns. The statement is false.</p>
+        </div>
+        <div class="mark-scheme"><strong>The key evaluative move</strong> is identifying the short-run/long-run distinction explicitly. This question tests whether students can distinguish diminishing returns from diseconomies of scale — the most common mistake in this topic area.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q7. Evaluate the extent to which supernormal profit is beneficial to an economy.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Benefits of supernormal profit:</strong> ① Signals where resources should be allocated — in competitive markets, supernormal profit attracts entry, increasing supply and restoring efficiency (allocative function of profit). ② Funds R&D and innovation — retained supernormal profit provides internal finance for investment in new products and processes → dynamic efficiency. ③ Rewards risk-taking — entrepreneurs need prospect of supernormal profit to justify investment; without it, innovation stalls. ④ Supernormal profit in export industries improves trade balance, funds tax revenue for government spending.</p>
+          <p><strong>Costs of supernormal profit:</strong> ① If arising from monopoly power rather than efficiency: achieved by restricting output below competitive level → allocative inefficiency (deadweight welfare loss). ② Exploitation of consumers through high prices — regressive if the good is a necessity. ③ Reduces incentive to innovate (Schumpeter's paradox) — if supernormal profit is protected by barriers, incumbents can become complacent. ④ Income inequality — supernormal profit flows to shareholders (typically wealthier households), worsening wealth distribution. ⑤ Rent-seeking behaviour: firms invest resources in maintaining barriers to entry (lobbying, predatory pricing) rather than productive activity.</p>
+          <p><strong>Evaluation:</strong> The desirability of supernormal profit depends on its source. Supernormal profit earned through superior innovation and efficiency (Schumpeterian entrepreneurship) is strongly beneficial — it drives dynamic efficiency and signals productive superiority. Supernormal profit earned through market power, barriers to entry, or collusion is harmful — it represents welfare transfer from consumers to producers without offsetting efficiency gains. Temporary supernormal profit (before entry erodes it) is almost always beneficial; permanent supernormal profit protected by entry barriers warrants regulatory concern.</p>
+          <p><strong>Conclusion:</strong> Supernormal profit is conditionally beneficial. Its net effect on the economy depends on how it is generated (efficiency vs market power), how it is used (reinvested in R&D vs extracted as dividends), and whether entry barriers prevent the competitive mechanism from eroding it. A blanket judgement in either direction is unjustified — context and source are decisive.</p>
+        </div>
+        <div class="mark-scheme"><strong>Key distinction:</strong> Schumpeterian "creative destruction" supernormal profit (beneficial, temporary, innovation-driven) vs monopoly rent supernormal profit (harmful, persistent, barrier-protected). This distinction elevates the answer to Band 4.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q8. Evaluate the usefulness of the short-run and long-run cost curves as tools for business decision-making.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Usefulness of short-run cost curves:</strong> MC and AVC curves are directly relevant to output and shutdown decisions. Profit maximisation (MC = MR) requires knowledge of MC. Shutdown decision (P vs AVC) requires AVC. Break-even analysis uses ATC. These are foundational tools for pricing, capacity, and production decisions.</p>
+          <p><strong>Usefulness of long-run cost curves:</strong> LRAC informs investment and scale decisions — where is MES? Should the firm build a larger factory? Should it merge to achieve EoS? The shape of the LRAC (U-shaped vs L-shaped) has major implications for industry structure and optimal firm size.</p>
+          <p><strong>Limitations and evaluation:</strong> ① In practice, firms rarely know their exact cost curves — data is expensive to collect and often inaccurate. Firms use cost-plus pricing (average cost + markup) rather than true MC=MR optimisation. ② Cost curves are static — they don't account for dynamic changes in technology, input prices, or demand. ③ Short-run/long-run boundary is blurry in practice — managers don't always know which costs are truly fixed. ④ Behavioural economics shows firms use rules of thumb (heuristics) rather than marginal analysis. ⑤ Large multi-product firms face joint costs that cannot be cleanly allocated to individual products — standard cost curves may not apply. ⑥ However, the framework provides a logical structure for analysis even if not mechanically applied.</p>
+          <p><strong>Conclusion:</strong> Cost curves are theoretically powerful tools that provide the foundation for understanding firm behaviour, pricing, and industry structure. Their practical usefulness is limited by information constraints and the complexity of real firms. They are most useful as analytical frameworks for comparing outcomes and evaluating strategies, rather than as precise operational tools that managers use directly.</p>
+        </div>
+        <div class="mark-scheme"><strong>Include:</strong> The contrast between theoretical elegance and practical limitations — cost-plus pricing as real-world alternative. This shows evaluative depth beyond pure theory.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q9. Evaluate the significance of X-inefficiency in explaining high costs in large firms.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Explaining X-inefficiency (Leibenstein, 1966):</strong> Firms with market power face less competitive pressure to minimise costs — managers and workers can afford to be slack without facing existential competitive threat. Costs rise above the minimum technically possible — the gap between actual costs and minimum achievable costs is X-inefficiency. Examples: excessive management layers, gold-plated perks, overstaffing, slow adoption of cost-saving technology. Linked to the principal-agent problem — managers satisfice rather than minimise costs.</p>
+          <p><strong>Evidence for X-inefficiency:</strong> Privatisation studies (e.g. UK utilities in 1980s-90s) show cost reductions of 20-40% after exposure to market competition — suggesting pre-privatisation state monopolies exhibited significant X-inefficiency. Cross-country productivity comparisons show firms in more competitive markets consistently have lower costs for same technology.</p>
+          <p><strong>Counter-evaluation:</strong> ① X-inefficiency may be overstated — large firms invest heavily in process improvement, lean manufacturing, and productivity tools precisely because scale makes even small per-unit savings highly valuable. ② Much apparently wasteful spending may be investment in human capital, corporate culture, or innovation that generates long-run returns. ③ Other factors — genuine diseconomies (coordination, communication), rising input prices, regulatory compliance costs — may better explain high costs in large firms. ④ Firms with dominant market positions may still face contestable market threats (even without current competition, potential entrants discipline behaviour).</p>
+          <p><strong>Conclusion:</strong> X-inefficiency is a significant and empirically supported contributor to high costs in large firms with market power, particularly in protected or formerly nationalised industries. However, it is one of several explanations — genuine diseconomies of scale, rising input costs, and regulatory burdens are also important. Its significance is highest where competitive pressure is lowest — monopolies, public sector bodies, and sheltered industries. In competitive industries, market discipline limits X-inefficiency even in large firms.</p>
+        </div>
+        <div class="mark-scheme"><strong>Name Leibenstein</strong> for full marks. The privatisation evidence is the strongest empirical support — include it. The contestable markets point provides a nuanced counter-argument.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q10. "Rising marginal costs are the most important constraint on a firm's output in the short run." Evaluate this view.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>FOR rising MC as key constraint:</strong> Diminishing marginal productivity → rising MC. As MC rises, the profit-maximising condition (MC = MR) is met at a lower output than would be produced if MC were constant. A firm producing where MC > MR is making a loss on marginal units — rational firms stop expanding. Rising MC therefore directly limits profit-maximising output. In the short run, with fixed capital, diminishing returns set in quickly — every additional unit requires proportionally more variable input, making expansion increasingly costly.</p>
+          <p><strong>Other constraints on short-run output:</strong> ① Demand constraint: MR falls as output rises (downward-sloping demand) — even if MC were constant, a firm would still stop expanding when MR fell to MC. ② Capacity constraint: fixed capital (factories, machinery) imposes an absolute maximum output regardless of cost — the firm simply cannot produce more. ③ Input availability: labour, raw materials may be in limited supply in the short run — rising input prices constrain output. ④ Regulatory constraints: output quotas, environmental limits, health and safety regulations cap production. ⑤ Financial constraints: insufficient working capital to fund variable costs of higher production.</p>
+          <p><strong>Evaluation — relative importance:</strong> For a perfectly competitive firm (price taker), rising MC is the SOLE determinant of the profit-maximising output — demand is perfectly elastic, so MR is constant. MC = MR determines output entirely through the MC side. For an imperfect competitor, both falling MR and rising MC interact to determine output. Capacity constraints may be more binding in the very short run (SR) when capital is highly inflexible. Financial constraints are often more binding for small firms than rising MC per se.</p>
+          <p><strong>Conclusion:</strong> Rising MC is the most theoretically important short-run output constraint in the standard neoclassical model — particularly for price-taking firms. However, in practice, capacity limits, demand conditions, and financial constraints may be equally or more binding. The view has merit as a theoretical benchmark but overstates the case for real-world firms where production decisions involve multiple simultaneous constraints.</p>
+        </div>
+        <div class="mark-scheme"><strong>Distinguish</strong> between perfect competition (where MC is decisive) and imperfect competition (where falling MR also limits output). This distinction demonstrates command of both market structure and cost theory.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ESSAY FRAMEWORK -->
+<div class="section-block">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">★</span>
+    <span class="section-title">20-Mark Essay Framework (Universal)</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="obj-grid">
+      <div class="obj-card"><h4>① Introduction</h4><p>Define all key terms in the question. State your line of argument. Signal the framework (short/long run, industry type, market structure).</p></div>
+      <div class="obj-card"><h4>② Argument FOR</h4><p>2 paragraphs. Point → Explain → Theory/Model → Example. Develop each point — no listing.</p></div>
+      <div class="obj-card"><h4>③ Argument AGAINST</h4><p>2 paragraphs. Genuinely challenge the statement using different models. "However...", "This ignores..."</p></div>
+      <div class="obj-card"><h4>④ Evaluation</h4><p>After EACH argument: note conditions, qualifications, counter-evidence. Don't save all evaluation for conclusion.</p></div>
+      <div class="obj-card"><h4>⑤ Conclusion</h4><p>Definite, qualified judgement. State the CONDITIONS under which each side is correct. Rank factors. Never just "it depends."</p></div>
+    </div>
+    <div class="exam-tip">Band 4 (17–20 marks) criteria: "sustained line of argument; evaluation is weighted not just listed; a supported judgement is reached; theoretical concepts applied accurately throughout." Always name economists (Leibenstein, Baumol, Simon) — it signals reading beyond the textbook.</div>
+  </div>
+</div>
+
+</main>
+<a class="back-top" href="#" title="Back to top">↑</a>
+</div><!-- end #content -->
+
+<script>
+function checkPw() {
+  const val = document.getElementById('pwInput').value.trim();
+  const err = document.getElementById('pwError');
+  if (val === 'xyz') {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    document.body.style.overflow = 'auto';
+  } else {
+    err.style.display = 'block';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+    setTimeout(() => { err.style.display = 'none'; }, 3000);
+  }
+}
+document.getElementById('pwInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') checkPw();
+});
+
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  const isOpen = body.style.display !== 'none' && body.style.display !== '';
+  body.style.display = isOpen ? 'none' : 'block';
+  icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+function toggleQ(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+document.querySelectorAll('.section-body').forEach(b => b.style.display = 'block');
+document.querySelectorAll('.toggle-icon').forEach(i => i.style.transform = 'rotate(180deg)');
+</script>
+</body>
+</html>
